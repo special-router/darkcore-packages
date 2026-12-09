@@ -1,0 +1,68 @@
+name: Sign the Special Router Pages feed
+
+on:
+  push:
+    branches: [feed]
+    paths: ['.github/router-feed-inputs/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sign-pages-router-feed
+  cancel-in-progress: false
+
+jobs:
+  sign:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the selected feed revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate the release packages
+        id: input
+        run: |
+          if [[ ! -d .github/router-feed-inputs ]]; then
+            exit 0
+          fi
+          python3 .github/validate-router-feed.py .github/router-feed-inputs
+          echo 'ready=true' >> "$GITHUB_OUTPUT"
+
+      - name: Install signify
+        if: steps.input.outputs.ready == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends signify-openbsd
+
+      - name: Sign with the Pages release key
+        if: steps.input.outputs.ready == 'true'
+        env:
+          USIGN_SECRET_KEY_B64: ${{ secrets.USIGN_SECRET_KEY_B64 }}
+        run: |
+          umask 077
+          key="$(mktemp "$RUNNER_TEMP/router-sign.XXXXXX")"
+          trap 'rm -f -- "$key"' EXIT
+          printf '%s' "$USIGN_SECRET_KEY_B64" | base64 --decode > "$key"
+          unset USIGN_SECRET_KEY_B64
+          test -s "$key"
+          release="$RUNNER_TEMP/router-packages"
+          cp -a .github/router-feed-inputs "$release"
+          cp key-build.pub "$release/release.pub"
+          for index in "$release"/*/*/Packages; do
+            signify-openbsd -S -s "$key" -m "$index" -x "$index.sig"
+            signify-openbsd -V -p "$release/release.pub" -m "$index" -x "$index.sig"
+          done
+
+      - name: Upload the signed Pages feed for promotion
+        if: steps.input.outputs.ready == 'true'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: router-pages-feed-${{ github.sha }}
+          path: ${{ runner.temp }}/router-packages/
+          if-no-files-found: error
