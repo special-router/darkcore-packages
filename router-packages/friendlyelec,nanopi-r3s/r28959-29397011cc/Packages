@@ -69,6 +69,22 @@ Size: 4022
 SHA256sum: 2ea3c973823431877f95ad0ae342b26654ab12c00f83ebef881eaa450652d1d2
 Description:  Special Router signed package updates
 
+Package: darkcore-updater
+X-Darkcore-Target: friendlyelec,nanopi-r3s/r28959-29397011cc
+Version: 0.2.0-r1
+Depends: libc, opkg, usign, curl, ca-bundle, jsonfilter
+Source: feeds/base/darkcore-updater
+SourceName: darkcore-updater
+License: GPL-2.0
+Section: utils
+SourceDateEpoch: 1760891865
+Architecture: all
+Installed-Size: 20480
+Filename: darkcore-updater_0.2.0-r1_all.ipk
+Size: 6187
+SHA256sum: 6caec7342166bb223414c795bfbce4b771165809fa2522d3be8a13c8d52012da
+Description:  Special Router signed package updates
+
 Package: dcvpnupd
 X-Darkcore-Target: friendlyelec,nanopi-r3s/r28959-29397011cc
 Version: 0.3.1-r1
@@ -118,4 +134,22 @@ Installed-Size: 92160
 Filename: luci-app-darkcore_1.5.4-r4_all.ipk
 Size: 21618
 SHA256sum: 7afd4974341684be334b1ac7a813ea8eede732fd7c9d0ab27333a500ef830dff
+Description:  Special Router first-boot setup (activation code + sing-box status)
+
+Package: luci-app-darkcore
+X-Darkcore-Target: friendlyelec,nanopi-r3s/r28959-29397011cc
+Version: 1.5.4-r5
+Depends: libc, luci-base, darkcore-main, darkcore-singbox, dcvpnupd
+Source: feeds/base/luci-app-darkcore
+SourceName: luci-app-darkcore
+License: GPL-2.0
+Section: luci
+SourceDateEpoch: 1760891865
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 92160
+Filename: luci-app-darkcore_1.5.4-r5_all.ipk
+Size: 21668
+SHA256sum: 7029df3017a0f2fc9c71924a257215261d9b2e8aeb26945016a96518becaa210
 Description:  Special Router first-boot setup (activation code + sing-box status)
