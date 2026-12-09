@@ -3,7 +3,10 @@ name: Sign the Special Router Pages feed
 on:
   push:
     branches: [feed]
-    paths: ['.github/router-feed-inputs/**']
+    paths:
+      - '.github/router-feed-inputs/**'
+      - '.github/workflows/sign-router-feed.yml'
+      - '.github/validate-router-feed.py'
 
 permissions:
   contents: read
@@ -51,6 +54,7 @@ jobs:
           printf '%s' "$USIGN_SECRET_KEY_B64" | base64 --decode > "$key"
           unset USIGN_SECRET_KEY_B64
           test -s "$key"
+          printf '\n' >> "$key"
           release="$RUNNER_TEMP/router-packages"
           cp -a .github/router-feed-inputs "$release"
           cp key-build.pub "$release/release.pub"
