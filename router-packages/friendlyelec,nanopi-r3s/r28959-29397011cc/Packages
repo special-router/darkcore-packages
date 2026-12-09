@@ -53,6 +53,22 @@ Size: 3868
 SHA256sum: 90c661582af47b45f8b4e6e3124e6bfd35de7bb2aaf2a1c5c54c8bf32fe6baa5
 Description:  Special Router signed package updates
 
+Package: darkcore-updater
+X-Darkcore-Target: friendlyelec,nanopi-r3s/r28959-29397011cc
+Version: 0.1.0-r3
+Depends: libc, opkg, usign, curl, ca-bundle, jsonfilter
+Source: feeds/base/darkcore-updater
+SourceName: darkcore-updater
+License: GPL-2.0
+Section: utils
+SourceDateEpoch: 1760891865
+Architecture: all
+Installed-Size: 20480
+Filename: darkcore-updater_0.1.0-r3_all.ipk
+Size: 4022
+SHA256sum: 2ea3c973823431877f95ad0ae342b26654ab12c00f83ebef881eaa450652d1d2
+Description:  Special Router signed package updates
+
 Package: dcvpnupd
 X-Darkcore-Target: friendlyelec,nanopi-r3s/r28959-29397011cc
 Version: 0.3.1-r1
