@@ -1,9 +1,7 @@
-const catalog = document.querySelector("#catalog");
-const table = document.querySelector("#packages");
-const status = document.querySelector("#catalog-status");
-const feed = catalog.dataset.feed;
-
-async function showPackages() {
+async function showPackages(catalog) {
+  const table = catalog.querySelector("table");
+  const status = catalog.querySelector('[role="status"]');
+  const feed = catalog.dataset.feed;
   const response = await fetch(`${feed}/Packages`, { cache: "no-cache" });
   if (!response.ok) throw new Error("Index unavailable");
   const index = await response.text();
@@ -42,6 +40,9 @@ async function showPackages() {
   status.hidden = true;
 }
 
-showPackages().catch(() => {
-  status.textContent = "Не удалось загрузить список. Откройте текстовый индекс ниже.";
-});
+for (const catalog of document.querySelectorAll("[data-feed]")) {
+  showPackages(catalog).catch(() => {
+    catalog.querySelector('[role="status"]').textContent =
+      "Не удалось загрузить список. Откройте текстовый индекс ниже.";
+  });
+}
