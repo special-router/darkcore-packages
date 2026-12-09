@@ -49,8 +49,9 @@ jobs:
           USIGN_SECRET_KEY_B64: ${{ secrets.USIGN_SECRET_KEY_B64 }}
         run: |
           umask 077
-          key="$(mktemp "$RUNNER_TEMP/router-sign.XXXXXX")"
-          trap 'rm -f -- "$key"' EXIT
+          keys="$(mktemp -d "$RUNNER_TEMP/router-sign.XXXXXX")"
+          key="$keys/release.sec"
+          trap 'rm -rf -- "$keys"' EXIT
           printf '%s' "$USIGN_SECRET_KEY_B64" | base64 --decode > "$key"
           unset USIGN_SECRET_KEY_B64
           test -s "$key"
