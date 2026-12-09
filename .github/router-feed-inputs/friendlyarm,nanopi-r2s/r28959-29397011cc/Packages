@@ -1,0 +1,155 @@
+Package: darkcore-main
+X-Darkcore-Target: friendlyarm,nanopi-r2s/r28959-29397011cc
+Version: 1.2.0-r3
+Depends: libc
+Source: feeds/base/darkcore/darkcore-main
+SourceName: darkcore-main
+Section: utils
+SourceDateEpoch: 1793356177
+Architecture: aarch64_generic
+Installed-Size: 10240
+Filename: darkcore-main_1.2.0-r3_aarch64_generic.ipk
+Size: 1316
+SHA256sum: 9fb8732b610a17d08549149fa211b6a3946980bf6619be74dacbf374ba6249b9
+Description:  Darkcore Main
+
+Package: darkcore-singbox
+X-Darkcore-Target: friendlyarm,nanopi-r2s/r28959-29397011cc
+Version: 1.11.15-r10
+Depends: libc, ca-bundle, kmod-inet-diag, curl
+Source: feeds/base/darkcore/darkcore-singbox
+SourceName: darkcore-singbox
+License: GPL-3.0-or-later
+LicenseFiles: LICENSE
+Section: net
+SourceDateEpoch: 1793356177
+URL: https://sing-box.sagernet.org
+Maintainer: DarkCore <lalkaboss33@gmail.com>
+Architecture: aarch64_generic
+Installed-Size: 21688320
+Filename: darkcore-singbox_1.11.15-r10_aarch64_generic.ipk
+Size: 7922292
+SHA256sum: b5dd6133822e1ea11471958401e94e96629037a044799c1edf4cfa7a21920ae8
+Description:  sing-box, собранный под прокси-движок Special Router (замена
+ darkcore-xray). Ставит UCI-схему, procd-init с валидацией конфига перед
+ применением, TPROXY-правила nftables и watchdog для автоматического
+ фейл-опена на прямой интернет, если все proxy-outbound'ы недоступны.
+ Трафик в российские IP/домены (geoip-ru/geosite-category-ru) идёт
+ напрямую, минуя VPN; весь остальной - через proxy ("всё кроме РФ").
+
+Package: darkcore-updater
+X-Darkcore-Target: friendlyarm,nanopi-r2s/r28959-29397011cc
+Version: 0.1.0-r2
+Depends: libc, opkg, usign, curl, ca-bundle, jsonfilter
+Source: feeds/base/darkcore-updater
+SourceName: darkcore-updater
+License: GPL-2.0
+Section: utils
+SourceDateEpoch: 1760891865
+Architecture: all
+Installed-Size: 20480
+Filename: darkcore-updater_0.1.0-r2_all.ipk
+Size: 3868
+SHA256sum: 90c661582af47b45f8b4e6e3124e6bfd35de7bb2aaf2a1c5c54c8bf32fe6baa5
+Description:  Special Router signed package updates
+
+Package: darkcore-updater
+X-Darkcore-Target: friendlyarm,nanopi-r2s/r28959-29397011cc
+Version: 0.1.0-r3
+Depends: libc, opkg, usign, curl, ca-bundle, jsonfilter
+Source: feeds/base/darkcore-updater
+SourceName: darkcore-updater
+License: GPL-2.0
+Section: utils
+SourceDateEpoch: 1760891865
+Architecture: all
+Installed-Size: 20480
+Filename: darkcore-updater_0.1.0-r3_all.ipk
+Size: 4022
+SHA256sum: 2ea3c973823431877f95ad0ae342b26654ab12c00f83ebef881eaa450652d1d2
+Description:  Special Router signed package updates
+
+Package: darkcore-updater
+X-Darkcore-Target: friendlyarm,nanopi-r2s/r28959-29397011cc
+Version: 0.2.0-r1
+Depends: libc, opkg, usign, curl, ca-bundle, jsonfilter
+Source: feeds/base/darkcore-updater
+SourceName: darkcore-updater
+License: GPL-2.0
+Section: utils
+SourceDateEpoch: 1760891865
+Architecture: all
+Installed-Size: 20480
+Filename: darkcore-updater_0.2.0-r1_all.ipk
+Size: 6187
+SHA256sum: 6caec7342166bb223414c795bfbce4b771165809fa2522d3be8a13c8d52012da
+Description:  Special Router signed package updates
+
+Package: dcvpnupd
+X-Darkcore-Target: friendlyarm,nanopi-r2s/r28959-29397011cc
+Version: 0.3.1-r1
+Depends: libc, ca-bundle
+Source: feeds/base/darkcore/dcvpnupd
+SourceName: dcvpnupd
+Section: utils
+SourceDateEpoch: 1793356177
+Architecture: aarch64_generic
+Installed-Size: 5273600
+Filename: dcvpnupd_0.3.1-r1_aarch64_generic.ipk
+Size: 2183938
+SHA256sum: d8408a1c5ee84c9a7f896fcb76178b01c09a4cb2dd2bc36cc3453949c58b0681
+Description:  Vpn connection updater
+
+Package: luci-app-darkcore
+X-Darkcore-Target: friendlyarm,nanopi-r2s/r28959-29397011cc
+Version: 1.5.4-r2
+Depends: libc, luci-base, darkcore-main, darkcore-singbox, dcvpnupd
+Source: feeds/base/luci-app-darkcore
+SourceName: luci-app-darkcore
+License: GPL-2.0
+Section: luci
+SourceDateEpoch: 1789715201
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 71680
+Filename: luci-app-darkcore_1.5.4-r2_all.ipk
+Size: 17945
+SHA256sum: ab5f3b8db5e5df7aa7a44e6fdcb14ad85df5a5e75da859f33c5d50b697e91d25
+Description:  Special Router first-boot setup (activation code + sing-box status)
+
+Package: luci-app-darkcore
+X-Darkcore-Target: friendlyarm,nanopi-r2s/r28959-29397011cc
+Version: 1.5.4-r4
+Depends: libc, luci-base, darkcore-main, darkcore-singbox, dcvpnupd
+Source: feeds/base/luci-app-darkcore
+SourceName: luci-app-darkcore
+License: GPL-2.0
+Section: luci
+SourceDateEpoch: 1795542410
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 92160
+Filename: luci-app-darkcore_1.5.4-r4_all.ipk
+Size: 21631
+SHA256sum: 504a43fc9184fde2f171d0791847f5c820ac2051d34706d321e5d02279a1f264
+Description:  Special Router first-boot setup (activation code + sing-box status)
+
+Package: luci-app-darkcore
+X-Darkcore-Target: friendlyarm,nanopi-r2s/r28959-29397011cc
+Version: 1.5.4-r5
+Depends: libc, luci-base, darkcore-main, darkcore-singbox, dcvpnupd
+Source: feeds/base/luci-app-darkcore
+SourceName: luci-app-darkcore
+License: GPL-2.0
+Section: luci
+SourceDateEpoch: 1760891865
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 92160
+Filename: luci-app-darkcore_1.5.4-r5_all.ipk
+Size: 21668
+SHA256sum: 7029df3017a0f2fc9c71924a257215261d9b2e8aeb26945016a96518becaa210
+Description:  Special Router first-boot setup (activation code + sing-box status)
